@@ -7,10 +7,9 @@
   --border-strong: #ffffff29;
   --text: #f4f4f5;
   --text-muted: #a1a1aa;
-  --text-dim: #71717a;
+  --text-dim: #8b8b96;
   --blue: #2f6bff;
   --blue-glow: #5b8cff;
-  --violet: #6d3aed;
   --warm: #ff6b35;
   --header: 0;
   --mono: 'Geist Mono Variable', monospace;
@@ -22,37 +21,20 @@
 body {
   isolation: isolate;
 }
-body:before,
-body:after,
-.aura {
+body:before {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: -1;
 }
-body:before,
-.matrix {
+body:before {
   background: radial-gradient(circle, #ffffff17 1px, transparent 1.2px) center/22px 22px;
   mask-image: radial-gradient(ellipse, #000 15%, transparent 80%);
 }
-.aura {
-  inset: -20%;
-  filter: blur(120px);
-  transform: translateY(var(--drift, 0px));
-  background:
-    radial-gradient(circle at 70% 35%, #2f6bff21, transparent 410px),
-    radial-gradient(circle at 26% 70%, #6d3aed16, transparent 420px),
-    radial-gradient(circle at 25% 45%, #ff6b350e, transparent 330px);
-}
-body:after {
-  z-index: 10;
-  opacity: 0.035;
-  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23a)' opacity='.9' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
-}
 :focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 5px;
+  outline: 2px solid var(--warm);
+  outline-offset: 4px;
 }
 button,
 a {
@@ -133,7 +115,10 @@ button:disabled {
   align-items: center;
   gap: 12px;
   border: 1px solid var(--border);
-  transition: 0.25s;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
 }
 .pill:hover {
   border-color: var(--border-strong);
@@ -259,7 +244,7 @@ nav a:hover,
   height: 24px;
   background: var(--warm);
   font-size: 17px;
-  transition: 0.25s;
+  transition: transform 0.2s ease-out;
 }
 a.primary:hover span {
   transform: translateX(3px);
@@ -332,6 +317,13 @@ body:has(dialog[open]) {
     font-size: 13px;
   }
 }
+#portfolio .mono,
+footer.mono {
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-dim);
+}
 #portfolio,
 footer {
   width: min(1180px, 88vw);
@@ -395,11 +387,12 @@ section:nth-child(even) .float {
 h2,
 h3 {
   font-weight: 550;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   text-wrap: balance;
 }
 h2 {
+  letter-spacing: -0.03em;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -432,7 +425,7 @@ strong {
   margin-bottom: 24px;
 }
 #about p + p {
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .stats {
   margin-top: 36px;
@@ -443,30 +436,24 @@ strong {
   font-size: clamp(28px, 3vw, 44px);
   letter-spacing: -0.045em;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
-.stats dt {
-  font-size: 11px;
-  letter-spacing: 0.04em;
+#portfolio .stats dt {
+  margin-top: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-dim);
+  text-wrap: balance;
 }
 .portrait {
   position: relative;
   isolation: isolate;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 24px;
-  border: 1px solid #477eff47;
-  background:
-    radial-gradient(ellipse at 49% 45%, #1e368d88, transparent 65%),
-    linear-gradient(130deg, #141829, #0b0d15);
-  box-shadow:
-    inset 0 1px #ffffff0c,
-    0 10px 75px #123cb415;
-}
-.portrait:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 55%, #030411b0);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
 }
 .portrait img {
   width: 100%;
@@ -481,32 +468,31 @@ strong {
 }
 .job > div {
   position: sticky;
-  top: 125px;
+  top: 128px;
   border-left: 1px solid var(--border-strong);
-  padding-left: 30px;
+  padding-left: 32px;
 }
 .job > div:before {
   content: '';
   position: absolute;
-  top: 7px;
+  top: 8px;
   left: -5px;
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--blue);
-  box-shadow: 0 0 16px var(--blue);
+  background: var(--warm);
 }
 .job h3 {
   margin-top: 20px;
   font-size: clamp(30px, 3vw, 45px);
 }
 .company {
-  color: #81a6ff;
-  margin: 7px 0 20px;
+  color: var(--text);
+  margin: 8px 0 20px;
 }
 .job li {
   border-top: 1px solid var(--border);
-  padding: 22px 0;
+  padding: 24px 0;
 }
 .bento {
   display: grid;
@@ -514,112 +500,50 @@ strong {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .card {
-  background:
-    radial-gradient(ellipse at top right, var(--tint, #24253288), transparent 82%), var(--bg-elev);
+  background: var(--bg-elev);
   position: relative;
   border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: clamp(24px, 2.4vw, 36px);
+  border-radius: 16px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
-  transition:
-    transform 0.3s,
-    border-color 0.3s;
+  gap: 16px;
+  transition: border-color 0.2s;
 }
 .card:hover {
-  transform: translateY(-4px);
   border-color: var(--border-strong);
-}
-.card:before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(230px at var(--mouse-x) var(--mouse-y), #96baffaa, transparent);
-  mask:
-    linear-gradient(black, black) content-box,
-    linear-gradient(black, black);
-  mask-composite: exclude;
-  pointer-events: none;
 }
 .card .mono {
   padding-right: 32px;
-  color: #b1b4c3;
 }
 .bento .card:first-child {
   grid-column: span 2;
   grid-row: span 2;
-  --tint: #10485c88;
-  background:
-    radial-gradient(ellipse at top right, var(--tint), transparent 74%),
-    linear-gradient(155deg, #111932, #090d16);
-  padding: clamp(28px, 4vw, 64px);
+  background: var(--surface);
+  padding: clamp(32px, 4vw, 64px);
   gap: 28px;
 }
 .bento .card:first-child h3 {
   font-size: clamp(38px, 5vw, 74px);
   font-weight: 500;
   letter-spacing: -0.05em;
-  margin-top: 3%;
+  margin-top: 8px;
 }
 .bento .card:first-child p {
   font-size: clamp(19px, 1.6vw, 24px);
-  color: #d5dded;
+  color: var(--text);
 }
 .card li {
-  position: relative;
-  padding: 13px 0 13px 22px;
+  padding: 12px 0;
   border-top: 1px solid var(--border);
-  color: #b2bbca;
-}
-.card li:before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 24px;
-  width: 6px;
-  height: 6px;
-  background: #65bdd8;
-  border-radius: 50%;
 }
 .bento .card:not(:first-child) p {
   font-size: 16px;
 }
-.bento .card:nth-child(3),
-.bento .card:nth-child(5) {
-  --tint: #3e256266;
-}
-.bento .card:nth-child(4) {
-  --tint: #60402166;
-}
-.bento .card:last-child {
-  --tint: #19445466;
-}
 .chips {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
   margin-top: auto;
-  padding-top: 12px;
-}
-.chips span {
-  font: 12px var(--mono);
-  padding: 5px 9px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  color: #c9cbd7;
-  background: #ffffff05;
-}
-.matrix {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 510px;
-  z-index: -1;
+  padding-top: 8px;
 }
 #skills h2 {
   margin: 8px 0 32px;
@@ -627,22 +551,26 @@ strong {
 .toggle {
   width: fit-content;
   display: flex;
-  border-radius: 99px;
+  border-radius: 10px;
   border: 1px solid var(--border);
-  margin: 0 auto 50px;
+  margin: 0 auto 48px;
   padding: 4px;
   background: var(--bg-elev);
 }
 .toggle button {
-  border-radius: 99px;
-  padding: 10px 20px;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
+  border-radius: 6px;
+  padding: 8px 16px;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.toggle button:hover {
+  color: var(--text);
 }
 .toggle button[aria-pressed='true'] {
-  background: #22232b;
-  box-shadow: inset 0 0 0 1px var(--border);
-  color: white;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  color: var(--text);
 }
 .stack {
   display: grid;
@@ -651,32 +579,25 @@ strong {
   border-left: 1px solid var(--border);
 }
 .stack > div {
-  padding: 34px;
+  padding: 32px;
   border: 1px solid var(--border);
   border-left: none;
   border-top: none;
-  background: #090a0ed9;
-}
-.stack .aws {
-  background: #151925;
+  background: var(--bg-elev);
 }
 .stack h3 {
   font-size: 23px;
   line-height: 1.25;
-  margin-bottom: 22px;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
 }
 .stack .mono {
   display: block;
-  margin-bottom: 25px;
+  margin-bottom: 24px;
 }
 .stack li {
   font-size: 16px;
   line-height: 1.85;
-}
-.stack li:before {
-  content: '✓';
-  margin-right: 12px;
-  color: var(--text-dim);
 }
 #contact {
   text-align: center;
@@ -695,10 +616,11 @@ strong {
   letter-spacing: -0.035em;
   line-height: 1.15;
   text-wrap: balance;
+  max-width: 22ch;
 }
 .enterLink {
   display: block;
-  margin: 26px auto;
+  margin: 24px auto;
 }
 .model.enter {
   width: min(310px, 75vw);
@@ -720,10 +642,27 @@ strong {
   transform: translateX(-50%);
   bottom: 100%;
 }
+.email a,
+.social a:not(.primary) {
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 6px;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+.social a:not(.primary) {
+  color: var(--text-muted);
+}
 .email a:hover,
-.email button:hover,
 .social a:not(.primary):hover {
-  color: var(--blue-glow);
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+.email button {
+  transition: color 0.2s;
+}
+.email button:hover {
+  color: var(--text);
 }
 .social {
   margin: 36px auto 0;
@@ -770,7 +709,7 @@ footer kbd {
     gap: 0;
   }
   .bento {
-    gap: 14px;
+    gap: 16px;
   }
   .bento .card:first-child {
     grid-column: auto;
@@ -789,8 +728,7 @@ footer kbd {
     margin-bottom: 38px;
   }
   .toggle button {
-    font-size: 11px;
-    padding: 10px 12px;
+    padding: 8px 12px;
   }
   .stack > div {
     padding: 24px;
@@ -801,9 +739,6 @@ footer kbd {
   #contact {
     padding-bottom: 48px;
   }
-  .stats dt {
-    font-size: 11px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -811,8 +746,5 @@ footer kbd {
   *:after {
     animation: none !important;
     transition: none !important;
-  }
-  .card:hover {
-    transform: none;
   }
 }

@@ -20,11 +20,7 @@ export function Projects() {
               </ul>
             )}
             {metric && <strong>{metric}</strong>}
-            <div className="chips">
-              {stack.split('|').map((c) => (
-                <span key={c}>{c}</span>
-              ))}
-            </div>
+            <p className="chips mono">{stack.split('|').join(' · ')}</p>
           </Card>
         ))}
       </div>

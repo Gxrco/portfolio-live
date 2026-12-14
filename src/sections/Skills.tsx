@@ -8,8 +8,6 @@ export function Skills() {
     [mode, set] = useState(0)
   return (
     <>
-      <div className="matrix" />
-      <div className="mono text-center">Stack</div>
       <SectionTitle index={3} />
       <Toggle labels={[t.nav[3], t.cert]} value={mode} change={set} />
       <div className="stack">

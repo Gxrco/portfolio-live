@@ -34,7 +34,6 @@ export function initScroll() {
     if (!simple && frozen === null) progressRef.current = p
   }
   function move() {
-    if (!simple) style.setProperty('--drift', Math.round(window.scrollY * -0.025) + 'px')
     if (simple || frozen !== null) update(window.scrollY >= innerHeight * 0.95 ? 1 : (frozen ?? 0))
   }
   if (!simple) {

@@ -15,7 +15,7 @@ export const es: typeof en = {
   send: 'Enviar correo',
   cert: 'Certificaciones',
   education: 'Formación y docencia',
-  cta: 'Construyamos algo en lo que puedas confiar.',
+  cta: '¿Construyes una API o integración que no puede fallar? Hablemos',
   about: [
     'Soy ingeniero de software con enfoque en backend, integraciones y nube. Me especializo en ciberseguridad. Diseño APIs, microservicios y herramientas MCP para telecomunicaciones y salud digital, desde la definición de las necesidades del negocio hasta la puesta en producción.',
     'Actualmente trabajo como IT Digital Engineer en Tigo Guatemala. Desarrollo las integraciones que permiten a más de un millón de clientes usar los canales digitales. Estoy terminando la carrera de Ingeniería en Ciencias de la Computación y Tecnologías de la Información en la Universidad del Valle de Guatemala, con especialización en ciberseguridad y distinciones académicas.',
@@ -47,8 +47,8 @@ export const es: typeof en = {
       en.projects[0][3],
     ],
     [
-      'Plataforma de atención omnicanal — ASI/Biovant',
-      'Arquitecto de software · 2026',
+      'Plataforma de atención omnicanal',
+      'ASI/Biovant · Arquitecto de software · 2026',
       'Unifiqué el chat web y la API de WhatsApp Business en Chatwoot. Cada consulta se puede rastrear, las preguntas frecuentes se resuelven automáticamente y solo se derivan las que requieren atención humana. La plataforma opera en la infraestructura del cliente sin costos adicionales de licencias.',
       'Chatwoot|WhatsApp API|Automatización',
     ],

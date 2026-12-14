@@ -64,7 +64,6 @@ export default function App() {
   }, [])
   return (
     <Content.Provider value={languages[lang]}>
-      <div className="aura" />
       <main>
         <Hero />
         <Ready.Provider value={inline}>

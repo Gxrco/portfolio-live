@@ -13,16 +13,16 @@ export const en = {
   send: 'Send email',
   cert: 'Certifications',
   education: 'Education & Teaching',
-  cta: "Let's build something reliable.",
+  cta: "Building an API or integration that can't fail? Let's talk",
   about: [
     "I'm a software engineer focused on backend, integrations and cloud, specializing in cybersecurity. I design APIs, microservices and MCP tools for telecommunications and digital health, taking them from business requirements all the way to production.",
     "Currently I'm an IT Digital Engineer at Tigo Guatemala, building the integrations behind digital channels used by over a million customers. I'm finishing Computer Science & IT Engineering at Universidad del Valle de Guatemala, specializing in cybersecurity, with academic honors.",
   ],
   stats: [
-    'customers served by the channels I build for',
-    'customers activated through an API I designed',
+    'customers on the channels I build for',
+    'customers activated through my API',
     'production maintenance windows',
-    'AWS certified',
+    'AWS certifications',
   ],
   date: 'Feb 2025 – Present',
   summary:
@@ -45,8 +45,8 @@ export const en = {
       'AWS|Node.js|FHIR|Redis|IaC|AI',
     ],
     [
-      'Omnichannel care platform — ASI/Biovant',
-      'Software Architect · 2026',
+      'Omnichannel care platform',
+      'ASI/Biovant · Software Architect · 2026',
       "Unified web chat and WhatsApp Business API into a single traceable flow on Chatwoot, with automation that resolves recurring member inquiries and routes only what needs a human. Deployed on the client's own infrastructure with zero added licensing cost.",
       'Chatwoot|WhatsApp API|Automation',
     ],
@@ -77,10 +77,10 @@ export const en = {
     ],
   ],
   details: [
-    'cloud-native AWS architecture with infrastructure as code (Node.js services, S3, databases, Redis, async queues)',
-    'identity management and access control for sensitive medical data, encryption and FHIR-based clinical modeling following HIPAA guidelines',
-    'AI-assisted reporting and an analytics pipeline to surface potentially under-reported genetic disease cases',
-    'on-site pilot validation at Cobán Regional Hospital (Sep 2026).',
+    'Cloud-native AWS architecture with infrastructure as code: Node.js services, S3, databases, Redis and async queues.',
+    'Identity management and access control for sensitive medical data, encryption and FHIR-based clinical modeling following HIPAA guidelines.',
+    'AI-assisted reporting and an analytics pipeline to surface potentially under-reported genetic disease cases.',
+    'On-site pilot validation at Cobán Regional Hospital in September 2026.',
   ],
   skills: [
     ['Architecture & AI', 'Cloud-native', 'Microservices', 'REST APIs', 'MCP', 'AI agents'],
