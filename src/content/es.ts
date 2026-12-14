@@ -1,0 +1,107 @@
+import { en } from './en'
+export const es: typeof en = {
+  ...en,
+  nav: ['Sobre mí', 'Experiencia', 'Proyectos', 'Habilidades', 'Contacto'],
+  aboutTitle: 'Sobre mí',
+  skip: 'Saltar intro',
+  scroll: 'Desliza',
+  role: 'Ingeniero de software · Backend, nube y seguridad',
+  cv: 'Currículum',
+  menu: 'Menú',
+  close: 'Cerrar',
+  top: 'Volver al inicio',
+  copied: 'Copiado',
+  copy: 'Copiar correo',
+  send: 'Enviar correo',
+  cert: 'Certificaciones',
+  education: 'Formación y docencia',
+  cta: 'Construyamos algo en lo que puedas confiar.',
+  about: [
+    'Soy ingeniero de software con enfoque en backend, integraciones y nube. Me especializo en ciberseguridad. Diseño APIs, microservicios y herramientas MCP para telecomunicaciones y salud digital, desde la definición de las necesidades del negocio hasta la puesta en producción.',
+    'Actualmente trabajo como IT Digital Engineer en Tigo Guatemala. Desarrollo las integraciones que permiten a más de un millón de clientes usar los canales digitales. Estoy terminando la carrera de Ingeniería en Ciencias de la Computación y Tecnologías de la Información en la Universidad del Valle de Guatemala, con especialización en ciberseguridad y distinciones académicas.',
+  ],
+  stats: [
+    'clientes usan los canales en los que trabajo',
+    'clientes activados con una API que diseñé',
+    'ventanas de mantenimiento en producción',
+    'certificaciones de AWS',
+  ],
+  date: 'Feb 2025 – Actualidad',
+  summary:
+    'Diseño APIs e integraciones para los canales digitales de una operadora de telecomunicaciones con más de un millón de clientes. Mi trabajo en Mi Tigo, el IVR y el chatbot se centra en la seguridad y la mejora continua.',
+  achievements: [
+    'Entregué *8 iniciativas* para Mi Tigo con Angular, TypeScript, módulos de Drupal/PHP y APIs REST/XML.',
+    'Migré *18 APIs* a Node.js 26 y reforcé la seguridad del código, lo que elevó el indicador de cobertura de seguridad un *2%*.',
+    'Diseñé APIs y *herramientas MCP* para el programa de autogestión de clientes en IVR, chatbot, WhatsApp y Mi Tigo.',
+    'Implementé *controles DevSecOps* en GitLab con SonarQube, Semgrep y Trivy para detectar vulnerabilidades críticas y altas antes de llegar a producción.',
+    'Gestioné y ejecuté *más de 80 ventanas de mantenimiento* bajo CAB/ITIL, desde los procedimientos y solicitudes de cambio hasta las reversiones, despliegues y monitoreo posterior.',
+    'Diseñé una API intermedia que permitió operar dos CRM a la vez y activar a *más de 100,000 clientes nuevos* sin afectar los canales digitales.',
+    'Desarrollé una *API antifraude para detectar cambios de SIM* en entidades financieras, alineada con TM Forum Open APIs.',
+    'Estuve a cargo de *NGTV*, una aplicación de apoyo en campo para técnicos instaladores, desde la app hasta el backend y los microservicios.',
+  ],
+  projects: [
+    [
+      'CONGENIA',
+      'Arquitecto de software y backend · 2026',
+      'Sistema de apoyo a la toma de decisiones clínicas para enfermedades congénitas, validado en el Hospital Regional de Cobán y presentado en el Congreso de Enfermedades Raras (CEPCAL 2026).',
+      en.projects[0][3],
+    ],
+    [
+      'Plataforma de atención omnicanal — ASI/Biovant',
+      'Arquitecto de software · 2026',
+      'Unifiqué el chat web y la API de WhatsApp Business en Chatwoot. Cada consulta se puede rastrear, las preguntas frecuentes se resuelven automáticamente y solo se derivan las que requieren atención humana. La plataforma opera en la infraestructura del cliente sin costos adicionales de licencias.',
+      'Chatwoot|WhatsApp API|Automatización',
+    ],
+    [
+      'API antifraude para cambios de SIM',
+      'Tigo · Seguridad en telecomunicaciones',
+      'API para que las entidades financieras detecten cambios recientes de SIM, alineada con TM Forum Open APIs.',
+      'Diseño de APIs|Seguridad|TM Forum',
+    ],
+    [
+      'API de coexistencia de CRM',
+      'Tigo · Integración',
+      'API intermedia que permitió mantener dos CRM activos durante la migración.',
+      'Node.js|REST|Integración',
+      '100K+ clientes activados sin afectar los canales',
+    ],
+    [
+      'Herramientas MCP de autogestión',
+      'Tigo · Agentes de IA',
+      'APIs y herramientas MCP para la autogestión de clientes en IVR, chatbot, WhatsApp y Mi Tigo.',
+      'MCP|Agentes de IA|APIs',
+    ],
+    [
+      'Aplicación de campo NGTV',
+      'Tigo · Desarrollo integral',
+      'Aplicación de apoyo para técnicos instaladores. Me encargué de la app, el backend y los microservicios.',
+      'Móvil|Microservicios',
+    ],
+  ],
+  details: [
+    'Arquitectura nativa de AWS con infraestructura como código, servicios Node.js, S3, bases de datos, Redis y colas asíncronas.',
+    'Gestión de identidad, control de acceso a datos médicos sensibles, cifrado y modelado clínico con FHIR según las pautas de HIPAA.',
+    'Informes asistidos por IA y análisis de datos para identificar posibles casos de subregistro de enfermedades genéticas.',
+    'Validación presencial del piloto en el Hospital Regional de Cobán en septiembre de 2026.',
+  ],
+  skills: [
+    ['Arquitectura e IA', 'Nube nativa', 'Microservicios', 'APIs REST', 'MCP', 'Agentes de IA'],
+    ...['Desarrollo', 'AWS e infraestructura', 'Seguridad', 'Datos'].map((n, i) => [
+      n,
+      ...en.skills[i + 1].slice(1),
+    ]),
+    ['Idiomas', 'Español nativo', 'Inglés B2+'],
+  ],
+  edu: [
+    [
+      'Universidad del Valle de Guatemala',
+      '2022 – Nov 2026',
+      'Ingeniería en Ciencias de la Computación y Tecnologías de la Información con especialización en Ciberseguridad · Promedio superior a 90/100 y distinciones académicas de 2022 a 2026.',
+    ],
+    [
+      'Auxiliar de cátedra, UVG',
+      '2024 – Nov 2026',
+      'Teoría de la Computación, Redes, Algoritmos, Interacción Humano-Computador, Física I y II.',
+    ],
+  ],
+}
