@@ -52,7 +52,7 @@ export function Contact() {
             {name} ↗
           </a>
         ))}
-        <Resume />
+        <Resume fallback={false} />
       </div>
     </>
   )
