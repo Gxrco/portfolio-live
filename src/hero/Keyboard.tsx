@@ -151,7 +151,9 @@ export function Keyboard({
   state,
   input,
   pointerOffset,
+  small,
 }: {
+  small: boolean
   pointerOffset: T.Vector2
   input: FrameInput
   state: { pose: Pose; p: number; time: number }
@@ -175,7 +177,7 @@ export function Keyboard({
       last.current = clock.elapsedTime
     }
     group.rotation.set(0.3 * pose.spin, -0.7 * pose.spin, 0)
-    group.position.y = -1.5 * pose.spin + (live ? 0.03 * Math.sin(time * 1.3) : 0)
+    group.position.y = -1.5 * pose.spin + (live && !small ? 0.03 * Math.sin(time * 1.3) : 0)
     group.scale.setScalar(1 - 0.18 * pose.spin)
     if (pose.dock > 0) {
       group.updateMatrixWorld()

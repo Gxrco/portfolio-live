@@ -3,19 +3,25 @@ import { Hero } from './hero/Hero'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { Content, initialLanguage, languages, ids } from './content'
-import { initScroll } from './lib/scroll'
+import { initialAnchor, initScroll } from './lib/scroll'
 import { About } from './sections/About'
 import { Experience } from './sections/Experience'
 import { Skills } from './sections/Skills'
 import { Projects } from './sections/Projects'
 import { Contact } from './sections/Contact'
 import { KeycapView, Ready } from './three-inline/KeycapView'
-import { reduced, webgl } from './lib/capabilities'
+import { mobile, reduced, webgl } from './lib/capabilities'
 const InlineCanvas = lazy(() => import('./three-inline/InlineCanvas'))
 const sections = [About, Experience, Projects, Skills, Contact]
 export default function App() {
   const [lang, change] = useState(initialLanguage)
   const [inline, activate] = useState(false)
+  const [native, setNative] = useState(mobile.matches)
+  useLayoutEffect(() => {
+    const sync = () => setNative(mobile.matches)
+    mobile.addEventListener('change', sync)
+    return () => mobile.removeEventListener('change', sync)
+  }, [])
   useEffect(() => {
     if (!webgl) return
     const preload = new IntersectionObserver(
@@ -30,7 +36,8 @@ export default function App() {
     preload.observe(document.getElementById('portfolio')!)
     return () => preload.disconnect()
   }, [])
-  useLayoutEffect(initScroll, [])
+  useLayoutEffect(() => initScroll(native), [native])
+  useLayoutEffect(initialAnchor, [])
   useLayoutEffect(() => {
     document.documentElement.lang = lang
     try {
@@ -66,7 +73,7 @@ export default function App() {
     <Content.Provider value={languages[lang]}>
       <main>
         <Hero />
-        <Ready.Provider value={inline}>
+        <Ready.Provider value={inline ? (native ? 'inline' : 'live') : null}>
           <div id="portfolio">
             {sections.map((Block, i) => (
               <section key={ids[i]} id={ids[i]} aria-labelledby={ids[i] + '-title'} tabIndex={-1}>
@@ -79,7 +86,7 @@ export default function App() {
       </main>
       <Header lang={lang} change={change} />
       <Footer />
-      {inline && (
+      {inline && !native && (
         <Suspense>
           <InlineCanvas />
         </Suspense>

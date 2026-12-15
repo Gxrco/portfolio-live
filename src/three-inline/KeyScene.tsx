@@ -2,18 +2,19 @@ import { useEffect, useMemo, useRef, type RefObject } from 'react'
 import { View } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { easing } from 'maath'
-import * as T from 'three'
-import { cap, halo, pbt } from '../hero/legendAtlas'
-import { palette } from '../lib/palette'
+import { createKeyModel } from './keyModel'
 import { reduced } from '../lib/capabilities'
 import { back } from '../lib/easing'
 import type { Props } from './KeycapView'
 function Model({ label, kind, host }: { host: RefObject<HTMLSpanElement | null> } & Props) {
-  const warm = kind === 'title',
-    cluster = kind === 'cluster',
-    wide = kind === 'enter'
-  const ref = useRef<T.Group>(null!),
-    entrance = useRef(0)
+  const cluster = kind === 'cluster'
+  const wide = kind === 'enter'
+  const entrance = useRef(0)
+  const model = useMemo(() => createKeyModel({ label, kind }), [label, kind])
+  useEffect(() => {
+    model.group.children[0].onAfterRender = () => host.current?.toggleAttribute('data-drawn', true)
+    return model.dispose
+  }, [model, host])
   const flash = useRef(0)
   useEffect(() => {
     const link = host.current?.closest('a')
@@ -24,8 +25,6 @@ function Model({ label, kind, host }: { host: RefObject<HTMLSpanElement | null> 
     link.addEventListener('click', hit)
     return () => link.removeEventListener('click', hit)
   }, [wide, host])
-  const light = useMemo(halo, [])
-  const color = warm ? palette.warm : palette.blue
   useFrame(({ clock, pointer }, dt) => {
     const el = host.current
     if (!el) return
@@ -41,7 +40,7 @@ function Model({ label, kind, host }: { host: RefObject<HTMLSpanElement | null> 
     const t = reduced ? 0 : clock.elapsedTime
     const pressed = wide && (performance.now() < flash.current || el.closest('a')?.matches(':active')),
       hover = wide && el.closest('a')?.matches(':hover')
-    const g = ref.current
+    const g = model.group
     g.position.y =
       (1 - back(a)) * 0.16 -
       0.065 +
@@ -55,50 +54,9 @@ function Model({ label, kind, host }: { host: RefObject<HTMLSpanElement | null> 
       dt,
     )
     const strength = pressed ? 6 : hover ? 3 : 1
-    light.uniforms.tint.value.set(color).multiplyScalar(strength * a * 0.95)
-    g.children.forEach((obj) => {
-      if (obj instanceof T.Mesh) obj.material.emissiveIntensity = (1.5 + 0.6 * a) * strength
-    })
+    model.illuminate(a, strength)
   })
-  return (
-    <>
-      <ambientLight intensity={1.3} />
-      <directionalLight intensity={3} position={[-2, 3, 4]} />
-      <directionalLight color={color} intensity={12} position={[2, -4, -2]} />
-      <mesh position={[0, -0.1, -0.58]} material={light} scale={[wide ? 3.3 : 1.95, 1.75, 1]}>
-        <planeGeometry />
-      </mesh>
-      <group
-        ref={ref}
-        scale={cluster ? 0.35 : kind === 'float' ? 0.73 : 1}
-        rotation={[1.17, -0.14, 0]}
-        dispose={null}
-      >
-        {(cluster ? [...'GERCO'] : [label]).map((s, i) => {
-          const w = wide ? 2.25 : s === 'Tab' ? 1.5 : 1
-          return (
-            <mesh
-              key={s}
-              geometry={cap(s, w)}
-              onAfterRender={() => host.current?.toggleAttribute('data-drawn', true)}
-              position={
-                cluster
-                  ? [((i % 3) - (i < 3 ? 1 : 0.5)) * 1.05, i === 1 ? 0.17 : 0, i < 3 ? -0.5 : 0.55]
-                  : [0, 0, 0]
-              }
-              rotation={[0, cluster ? Math.sin(i * 3.7) * 0.22 : 0, 0]}
-            >
-              <meshPhysicalMaterial
-                {...pbt}
-                color="#22232c"
-                emissive={warm ? palette.warm : palette.glow}
-              />
-            </mesh>
-          )
-        })}
-      </group>
-    </>
-  )
+  return <primitive object={model.root} />
 }
 export default function KeyScene(props: Props) {
   const host = useRef<HTMLSpanElement>(null)

@@ -44,11 +44,11 @@ function render() {
     </>,
   )
 }
-let size = { width: 1, height: 1, dpr: 1 }
+let size = { width: 1, height: 1, dpr: 1, small: false }
 function resize() {
   state?.setSize(size.width, size.height)
   state?.setDpr(level ? Math.min(1, size.dpr) : size.dpr)
-  small = size.width < 768
+  small = size.small
 }
 self.onmessage = async ({ data: m }: MessageEvent<Message>) => {
   try {
@@ -60,7 +60,7 @@ self.onmessage = async ({ data: m }: MessageEvent<Message>) => {
         input.p = m.p
         input.slots = m.slots
         size = m
-        small = m.width < 768
+        small = m.small
         root = createRoot(m.canvas)
         await root.configure({
           flat: true,

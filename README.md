@@ -59,5 +59,5 @@ Publica el contenido de `dist/` en la raíz del dominio. No se necesita ningún 
 - `src/hero/layout.ts`, `keycapGeometry.ts` y `legendAtlas.ts` contienen los datos ANSI, la superficie esculpida y las máscaras tipográficas.
 - `src/hero/Stage.tsx` conecta el DOM al worker de render. `Scene.tsx` contiene la cámara, las luces y los efectos compartidos con `HeroCanvas.tsx`, que se usa en depuración y si no hay transferencia de canvas.
 - `src/lib/scroll.ts` sincroniza Lenis con ScrollTrigger. `src/hero/timeline.ts` calcula las poses a partir del progreso.
-- `src/three-inline/` coordina el canvas transparente de las secciones. Las vistas usan las geometrías de las teclas del hero.
+- `src/three-inline/` coordina el canvas transparente de las secciones. En escritorio usa vistas interactivas y en móvil pinta las mismas teclas en lienzos integrados en el texto para que se desplacen juntos.
 - Consulta `DECISIONS.md` para las decisiones de encuadre, compatibilidad y rendimiento.

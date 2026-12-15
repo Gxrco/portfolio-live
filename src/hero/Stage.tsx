@@ -1,5 +1,5 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
-import { debug, reduced, frozen, heroDpr } from '../lib/capabilities'
+import { debug, reduced, frozen, heroDpr, mobile } from '../lib/capabilities'
 import { presentHeader, progressRef } from '../lib/scroll'
 import { useKeyPress } from './useKeyPress'
 import type { FrameInput, Message } from './input'
@@ -36,15 +36,15 @@ export function Stage() {
       })
       return {
         slots: input.slots,
+        small: mobile.matches,
         width: area.clientWidth,
         height: area.clientHeight,
         dpr: heroDpr(area.clientWidth, area.clientHeight),
       }
     }
-    const ro = new ResizeObserver(() => {
-      const dimensions = size()
-      send({ type: 'size', ...dimensions })
-    })
+    const resize = () => send({ type: 'size', ...size() })
+    const ro = new ResizeObserver(resize)
+    mobile.addEventListener('change', resize)
     size()
     ro.observe(area)
     ro.observe(word)
@@ -85,6 +85,7 @@ export function Stage() {
       }
     }
     const move = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || mobile.matches) return
       const r = area.getBoundingClientRect()
       input.pointer = [
         ((e.clientX - r.left) / r.width) * 2 - 1,
@@ -111,16 +112,19 @@ export function Stage() {
     sync()
     area.addEventListener('pointermove', move)
     area.addEventListener('pointerleave', leave)
+    area.addEventListener('pointercancel', leave)
     window.addEventListener('keydown', key)
     window.addEventListener('keyup', key)
     window.addEventListener('blur', key)
     return () => {
       worker?.terminate()
       ro.disconnect()
+      mobile.removeEventListener('change', resize)
       io.disconnect()
       cancelAnimationFrame(frame)
       area.removeEventListener('pointermove', move)
       area.removeEventListener('pointerleave', leave)
+      area.removeEventListener('pointercancel', leave)
       window.removeEventListener('keydown', key)
       window.removeEventListener('keyup', key)
       window.removeEventListener('blur', key)

@@ -5,7 +5,7 @@ export function Card({ children, letter }: { children: ReactNode; letter?: strin
   return (
     <article
       className="card"
-      onPointerEnter={() => set(true)}
+      onPointerEnter={(e) => set(e.pointerType === 'mouse')}
       onPointerLeave={() => set(false)}
     >
       {letter && hover && <KeycapView kind="corner" label={letter} />}

@@ -20,7 +20,12 @@ try {
         [1440, 900],
         [390, 844],
       ]) {
-        const page = await browser.newPage({ viewport: { width, height }, locale: 'en-US' })
+        const page = await browser.newPage({
+          viewport: { width, height },
+          locale: 'en-US',
+          hasTouch: width === 390,
+          isMobile: width === 390,
+        })
         page.on('pageerror', (e) => issues.add(e.message))
         page.on('console', (m) => {
           if (['warning', 'error'].includes(m.type())) issues.add(m.text())
@@ -93,6 +98,25 @@ try {
           await page.evaluate((id) => document.getElementById(id)?.scrollIntoView(), id)
           await page.waitForTimeout(1100)
           await snap(id)
+          if (width === 390) {
+            const title = page.locator('#' + id + ' h2')
+            await title.locator('canvas.keyScene[data-drawn]').waitFor()
+            assert.equal(await page.locator('.views').count(), 0)
+            const drift = await title.evaluate(async (heading) => {
+              const key = heading.querySelector('canvas')!
+              const start = window.scrollY
+              const offset = () => key.getBoundingClientRect().top - heading.getBoundingClientRect().top
+              const initial = offset()
+              let delta = 0
+              for (const y of [-40, -100, -25, 0]) {
+                window.scrollTo(0, start + y)
+                await new Promise(requestAnimationFrame)
+                delta = Math.max(delta, Math.abs(offset() - initial))
+              }
+              return delta
+            })
+            assert(drift < 1, 'Mobile key shifted relative to ' + id)
+          }
         }
         // Resume the inline renderer after its clock has reset. A mounted View alone
         // cannot prove that the letter is lit and inside the camera's field of view.

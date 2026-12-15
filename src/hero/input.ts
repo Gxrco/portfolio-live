@@ -9,20 +9,23 @@ export type FrameInput = {
   pointer: [number, number] | null
   present: (opacity: number, p: number) => void
 }
+type ViewSize = {
+  slots: LogoSlot[]
+  width: number
+  height: number
+  dpr: number
+  small: boolean
+}
 export type Message =
-  | {
+  | (ViewSize & {
       type: 'init'
       canvas: OffscreenCanvas
-      slots: LogoSlot[]
-      width: number
-      height: number
-      dpr: number
       live: boolean
       reduced: boolean
       furnished: boolean
       p: number
-    }
-  | { type: 'size'; slots: LogoSlot[]; width: number; height: number; dpr: number }
+    })
+  | (ViewSize & { type: 'size' })
   | { type: 'visible'; active: boolean }
   | { type: 'scroll'; p: number }
   | { type: 'pointer'; pointer: [number, number] | null }

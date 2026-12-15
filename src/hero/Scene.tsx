@@ -86,7 +86,7 @@ export function Scene({ level, small, input }: { level: number; small: boolean; 
       <directionalLight ref={rim} position={[6, 1, -5]} />
       <directionalLight color="#809fff" intensity={2.3} position={[-6, 1, -4]} />
       <Desk state={state} furnished={input.furnished} />
-      <Keyboard state={state} input={input} pointerOffset={pointer} />
+      <Keyboard small={small} state={state} input={input} pointerOffset={pointer} />
       <EffectComposer multisampling={small || level >= 3 ? 0 : 4}>
         {!small && !reduced ? (
           <EffectGroup ref={focusPass} enabled={false}>
@@ -104,7 +104,7 @@ export function Scene({ level, small, input }: { level: number; small: boolean; 
           resolutionScale={small ? 0.5 : 1}
         />
         <Vignette darkness={0.4} />
-        <Noise opacity={0.015} />
+        {!small ? <Noise opacity={0.015} /> : <></>}
         <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       </EffectComposer>
     </>
