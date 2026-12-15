@@ -1,6 +1,9 @@
 import { en } from './en.ts'
 export const es: typeof en = {
   ...en,
+  seoTitle: 'Gerson Ramírez — Ingeniero de software | GERCO',
+  seoDescription:
+    'Ingeniero de software en backend, integraciones y nube, especializado en ciberseguridad. APIs, microservicios y herramientas MCP para telecomunicaciones y salud.',
   nav: ['Sobre mí', 'Experiencia', 'Proyectos', 'Habilidades', 'Contacto'],
   aboutTitle: 'Sobre mí',
   skip: 'Saltar intro',

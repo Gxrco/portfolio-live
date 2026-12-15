@@ -12,7 +12,8 @@ La página se abre con un teclado mecánico ANSI de 61 teclas modelado en el nav
 - **Render fuera del hilo principal.** El hero transfiere su canvas a un Web Worker con `OffscreenCanvas`. Si el navegador no lo permite, la misma escena se ejecuta en el hilo principal.
 - **Animación guiada por el scroll.** Lenis y GSAP ScrollTrigger convierten el desplazamiento en poses de cámara. En pantallas táctiles el navegador controla el desplazamiento de forma nativa.
 - **Alternativas sin WebGL.** Con `prefers-reduced-motion` o sin WebGL2 se muestran teclas hechas con CSS, y el contenido es el mismo.
-- **Bilingüe.** El idioma se elige según el navegador y se puede cambiar desde el encabezado. La preferencia se guarda en el navegador.
+- **Bilingüe.** El inglés vive en `/` y el español en `/es/`, cada uno con su título, descripción, `hreflang` y datos estructurados. En `/` el idioma sigue la preferencia guardada o la del navegador, y el selector del encabezado cambia de URL sin recargar.
+- **Legible sin JavaScript.** El build escribe el texto de todas las secciones dentro de cada HTML para los rastreadores que no ejecutan JavaScript. Ese bloque está oculto visualmente y React lo reemplaza al montar la página.
 - **Sitio estático.** No usa servidor de aplicación. El correo abre el cliente del visitante.
 
 ## Tecnologías
@@ -38,7 +39,8 @@ Abre la dirección que muestre Vite. La rueda, el trackpad y el desplazamiento t
 
 | Ruta | Vista |
 | --- | --- |
-| `/` | Secuencia completa |
+| `/` | Secuencia completa en inglés |
+| `/es/` | Secuencia completa en español |
 | `/?p=0` | Teclado RGB con notas y bolígrafo, sin la espera del arranque |
 | `/?p=0&desk=clean` | Mismo encuadre con la mesa despejada |
 | `/?desk=clean` | Recorrido completo con la mesa despejada |
@@ -54,7 +56,7 @@ El parámetro `p` fija el progreso de la animación entre 0 y 1. Las poses de c�
 
 ## Contenido
 
-- **Textos.** Están en `src/content/en.ts` y `src/content/es.ts`.
+- **Textos.** Están en `src/content/en.ts` y `src/content/es.ts`, incluidos el título y la descripción de cada idioma (`seoTitle` y `seoDescription`).
 - **Enlaces y correo.** Están en `src/content/index.ts`.
 - **Proyectos.** `src/content/projects.ts` define el orden, las tecnologías y los enlaces a repositorios. Cada identificador necesita su ficha en los dos archivos de idioma. Las fichas se abren en un diálogo desde `/#projects`.
 - **Foto (opcional).** Si existe `public/me.jpg` (cuadrada), aparece en «Sobre mí». Si no, se muestra una composición de cinco teclas.
@@ -83,6 +85,8 @@ npm run preview
 
 Publica el contenido de `dist/` en la raíz del dominio. Cualquier hosting estático sirve. El botón para copiar el correo necesita HTTPS, o localhost durante el desarrollo.
 
+El build genera `dist/index.html` y `dist/es/index.html` con el plugin `seo-pages` de `vite.config.ts`, que usa `scripts/seo.ts`. `public/robots.txt` y `public/sitemap.xml` apuntan a `https://www.gerco.works`. Actualiza `lastmod` en el sitemap cuando cambie el contenido. `vercel.json` añade la cabecera `X-Content-Type-Options`.
+
 ## Arquitectura
 
 | Ruta | Responsabilidad |
@@ -93,6 +97,7 @@ Publica el contenido de `dist/` en la raíz del dominio. Cualquier hosting está
 | `src/hero/timeline.ts`, `src/lib/scroll.ts` | Poses calculadas a partir del progreso y sincronización de Lenis con ScrollTrigger |
 | `src/three-inline/` | Teclas de las secciones: vistas interactivas en escritorio y lienzos integrados en el texto en móvil |
 | `src/sections/`, `src/components/` | Secciones y componentes de la interfaz |
+| `scripts/seo.ts` | Metadatos, JSON-LD y texto estático de cada idioma para el build |
 
 Las decisiones de encuadre, compatibilidad, rendimiento y contenido se explican en [`DECISIONS.md`](DECISIONS.md).
 

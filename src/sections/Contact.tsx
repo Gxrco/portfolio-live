@@ -22,7 +22,7 @@ export function Contact() {
     <>
       <SectionTitle index={4} />
       <p>{t.cta}</p>
-      <a href={'mailto:' + email} className="enterLink" aria-label={t.send}>
+      <a href={'mailto:' + email} className="enterLink" aria-label={'Enter: ' + t.send}>
         <KeycapView kind="enter" label="Enter ↵" />
       </a>
       <div className="email flex items-center justify-center gap-3">

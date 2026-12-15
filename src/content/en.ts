@@ -1,5 +1,8 @@
 import type { ProjectsCopy } from './projects'
 export const en = {
+  seoTitle: 'Gerson Ramírez — Software Engineer | GERCO',
+  seoDescription:
+    'Software engineer focused on backend, integrations and cloud, specializing in cybersecurity. APIs, microservices and MCP tools for telecom and digital health.',
   nav: ['About', 'Experience', 'Projects', 'Skills', 'Contact'],
   aboutTitle: 'About me',
   skip: 'Skip intro',

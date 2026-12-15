@@ -2,7 +2,7 @@ import { lazy, Suspense, useLayoutEffect, useState, useEffect } from 'react'
 import { Hero } from './hero/Hero'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
-import { Content, initialLanguage, languages, ids } from './content'
+import { Content, initialLanguage, languages, ids, paths } from './content'
 import { initialAnchor, initScroll } from './lib/scroll'
 import { About } from './sections/About'
 import { Experience } from './sections/Experience'
@@ -40,6 +40,11 @@ export default function App() {
   useLayoutEffect(initialAnchor, [])
   useLayoutEffect(() => {
     document.documentElement.lang = lang
+    // Each language has its own crawlable URL. Switching keeps the section anchor.
+    if (location.pathname !== paths[lang])
+      history.replaceState(history.state, '', paths[lang] + location.search + location.hash)
+    document.title = languages[lang].seoTitle
+    document.querySelector('meta[name=description]')?.setAttribute('content', languages[lang].seoDescription)
     try {
       localStorage.setItem('gerco.lang', lang)
     } catch {}
