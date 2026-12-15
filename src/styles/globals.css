@@ -496,11 +496,10 @@ strong {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #494952;
+  background: var(--text-dim);
 }
 .job ol li:first-child::before {
   background: var(--warm);
-  box-shadow: 0 0 14px #ff6b3566;
 }
 .job ol span {
   display: block;
@@ -543,9 +542,9 @@ strong {
 .featured .card:first-child {
   grid-column: span 2;
   grid-row: span 2;
-  background: radial-gradient(ellipse at 50% 66%, #18316461, transparent 69%), var(--bg-elev);
+  background: var(--surface);
   padding: clamp(32px, 4vw, 60px);
-  gap: 22px;
+  gap: 24px;
 }
 .featured .card:first-child h3 {
   font-size: clamp(38px, 5vw, 74px);
@@ -554,7 +553,7 @@ strong {
 }
 .featured .card:first-child p {
   font-size: clamp(18px, 1.5vw, 23px);
-  color: #d1d4df;
+  color: var(--text);
 }
 .helix {
   width: 100%;
@@ -581,7 +580,7 @@ strong {
   font-size: 15px;
   font-weight: 500;
   border-top: 1px solid var(--border);
-  padding-top: 14px;
+  padding-top: 16px;
 }
 .viewProject::after {
   content: '';
@@ -590,12 +589,15 @@ strong {
   border-radius: 16px;
 }
 .viewProject span:last-child {
-  color: var(--warm);
+  color: var(--text-dim);
   font-size: 22px;
   line-height: 1;
-  transition: transform 0.2s;
+  transition:
+    color 0.2s,
+    transform 0.2s;
 }
 .viewProject:is(:hover, :focus-visible) span:last-child {
+  color: var(--warm);
   transform: translateX(4px);
 }
 .codeHeading {
@@ -606,7 +608,7 @@ strong {
   text-underline-offset: 5px;
 }
 .projectDialog {
-  --inset: clamp(22px, 4vw, 44px);
+  --inset: clamp(24px, 4vw, 44px);
   position: fixed;
   inset: 0;
   margin: auto;
@@ -650,12 +652,12 @@ strong {
   letter-spacing: -0.04em;
 }
 .caseBody > p {
-  color: #d6d6de;
+  color: var(--text);
   font-size: clamp(18px, 2vw, 21px);
   margin: 16px 0;
 }
 .caseBody h4 {
-  margin: 24px 0 6px;
+  margin: 24px 0 8px;
   font-size: 19px;
   font-weight: 550;
 }
@@ -708,9 +710,22 @@ strong {
   letter-spacing: -0.01em;
   margin-bottom: 20px;
 }
-.stack .mono {
-  display: block;
-  margin-bottom: 24px;
+.cert h3 {
+  margin: 24px 0 0;
+}
+.certIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff1f;
+  border-radius: 12px;
+  background: linear-gradient(155deg, #292b34, #14151b);
+  box-shadow:
+    inset 0 1px #ffffff26,
+    0 3px #08090c,
+    0 5px 9px #0007;
+  color: var(--text-muted);
 }
 .stack li {
   font-size: 16px;

@@ -3,6 +3,7 @@ import { useContent } from '../content'
 import { SectionTitle } from '../components/SectionTitle'
 import { Card } from '../components/Card'
 import { Toggle } from '../components/Toggle'
+import { CertificationIcon } from '../components/CertificationIcon'
 export function Skills() {
   const t = useContent(),
     [mode, set] = useState(0)
@@ -12,10 +13,16 @@ export function Skills() {
       <Toggle labels={[t.nav[3], t.cert]} value={mode} change={set} />
       <div className="stack">
         {mode
-          ? t.certs.map(([name, org], i) => (
-              <div key={name} className={i < 2 ? 'aws' : ''}>
-                <span className="mono">{org}</span>
-                <h3>{name}</h3>
+          ? t.certs.map((cert) => (
+              <div key={cert.name} className="cert">
+                <div className="flex items-center justify-between gap-3">
+                  <CertificationIcon icon={cert.icon} />
+                  <span className="mono">
+                    {cert.issuer}
+                    {'year' in cert && ' · ' + cert.year}
+                  </span>
+                </div>
+                <h3>{cert.name}</h3>
               </div>
             ))
           : t.skills.map(([name, ...list]) => (

@@ -230,13 +230,18 @@ export const en = {
     ['Languages', 'Spanish (native)', 'English B2+'],
   ],
   certs: [
-    ['AWS Certified Cloud Practitioner', '2026'],
-    ['AWS Certified AI Practitioner', '2026'],
-    ['IRSI Cybersecurity Guardian: Cybersecurity, Risk & Compliance', '2024'],
-    ['Model Context Protocol: Advanced Topics', 'Anthropic'],
-    ['AI Fluency', 'Anthropic'],
-    ['API Fundamentals Student Expert', 'Postman'],
-  ],
+    { name: 'AWS Certified Cloud Practitioner', issuer: 'AWS', year: '2026', icon: 'cloud' },
+    { name: 'AWS Certified AI Practitioner', issuer: 'AWS', year: '2026', icon: 'chip' },
+    {
+      name: 'IRSI Cybersecurity Guardian: Cybersecurity, Risk & Compliance',
+      issuer: 'IRSI',
+      year: '2024',
+      icon: 'shield',
+    },
+    { name: 'Model Context Protocol: Advanced Topics', issuer: 'Anthropic', icon: 'network' },
+    { name: 'AI Fluency', issuer: 'Anthropic', icon: 'chat' },
+    { name: 'API Fundamentals Student Expert', issuer: 'Postman', icon: 'code' },
+  ] as const,
   edu: [
     [
       'Universidad del Valle de Guatemala',
