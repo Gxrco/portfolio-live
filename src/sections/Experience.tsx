@@ -7,18 +7,26 @@ export function Experience() {
       <SectionTitle index={1} />
       <div className="job">
         <div>
-          <span className="mono">{t.date}</span>
-          <h3>IT Digital Engineer</h3>
-          <p className="company">Tigo Guatemala</p>
-          <p>{t.summary}</p>
+          <h3>Tigo Guatemala</h3>
+          <ol>
+            {t.career.map(([role, dates]) => (
+              <li key={role}>
+                <strong>{role}</strong>
+                <span className="mono">{dates}</span>
+              </li>
+            ))}
+          </ol>
         </div>
-        <ul>
-          {t.achievements.map((s) => (
-            <li key={s}>
-              {s.split('*').map((chunk, i) => (i % 2 ? <strong key={i}>{chunk}</strong> : chunk))}
-            </li>
-          ))}
-        </ul>
+        <div className="jobWork">
+          <p>{t.summary}</p>
+          <ul>
+            {t.achievements.map((s) => (
+              <li key={s}>
+                {s.split('**').map((chunk, i) => (i % 2 ? <strong key={i}>{chunk}</strong> : chunk))}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </>
   )

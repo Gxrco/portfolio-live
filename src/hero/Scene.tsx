@@ -85,7 +85,7 @@ export function Scene({ level, small, input }: { level: number; small: boolean; 
       <directionalLight color="#d5e0ff" intensity={0.24} position={[-4, 9, -5]} />
       <directionalLight ref={rim} position={[6, 1, -5]} />
       <directionalLight color="#809fff" intensity={2.3} position={[-6, 1, -4]} />
-      <Desk state={state} />
+      <Desk state={state} furnished={input.furnished} />
       <Keyboard state={state} input={input} pointerOffset={pointer} />
       <EffectComposer multisampling={small || level >= 3 ? 0 : 4}>
         {!small && !reduced ? (

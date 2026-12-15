@@ -4,6 +4,7 @@ export type FrameInput = {
   p: number
   live: boolean
   reduced: boolean
+  furnished: boolean
   keys: Set<string>
   pointer: [number, number] | null
   present: (opacity: number, p: number) => void
@@ -18,6 +19,7 @@ export type Message =
       dpr: number
       live: boolean
       reduced: boolean
+      furnished: boolean
       p: number
     }
   | { type: 'size'; slots: LogoSlot[]; width: number; height: number; dpr: number }

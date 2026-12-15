@@ -1,6 +1,7 @@
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import type { Mesh, PlaneGeometry, ShaderMaterial } from 'three'
+import { createStationery } from './stationery'
 import { grain } from './grain'
 import { phase, smooth } from '../lib/easing'
 
@@ -38,24 +39,30 @@ const fragment = /* glsl */ `
     gl_FragColor=vec4(light*textureVariation*shadow,visibility*edge);
   }
 `
-export function Desk({ state }: { state: { p: number } }) {
+export function Desk({ state, furnished }: { state: { p: number }; furnished: boolean }) {
+  const stationery = useMemo(() => (furnished ? createStationery() : null), [furnished])
+  useEffect(() => stationery?.dispose, [stationery])
   const surface = useRef<Mesh<PlaneGeometry, ShaderMaterial>>(null!)
   const uniforms = useMemo(() => ({ visibility: { value: 1 } }), [])
   useFrame(() => {
     const alpha = 1 - smooth(phase(state.p, 0.18, 0.43))
     surface.current.material.uniforms.visibility.value = alpha
     surface.current.visible = alpha > 0
+    stationery?.fade(1 - smooth(phase(state.p, 0.14, 0.34)))
   })
   return (
-    <mesh ref={surface} position={[0, -1.02, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-90}>
-      <planeGeometry args={[36, 36]} />
-      <shaderMaterial
-        transparent
-        depthWrite={false}
-        vertexShader={vertex}
-        fragmentShader={fragment}
-        uniforms={uniforms}
-      />
-    </mesh>
+    <>
+      {stationery && <primitive object={stationery.group} />}
+      <mesh ref={surface} position={[0, -1.02, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-90}>
+        <planeGeometry args={[36, 36]} />
+        <shaderMaterial
+          transparent
+          depthWrite={false}
+          vertexShader={vertex}
+          fragmentShader={fragment}
+          uniforms={uniforms}
+        />
+      </mesh>
+    </>
   )
 }

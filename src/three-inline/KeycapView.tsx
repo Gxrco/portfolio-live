@@ -7,13 +7,12 @@ export function KeycapView({ label, kind = 'title' }: Props) {
   const fallback = kind === 'cluster' ? <Word /> : <Keycap2D>{label}</Keycap2D>
   return (
     <span aria-hidden="true" className={'model ' + kind}>
-      {useContext(Ready) ? (
-        <Suspense fallback={fallback}>
+      {useContext(Ready) && (
+        <Suspense fallback={null}>
           <Scene label={label} kind={kind} />
         </Suspense>
-      ) : (
-        fallback
       )}
+      {fallback}
     </span>
   )
 }

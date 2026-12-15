@@ -47,15 +47,11 @@ export function Contact() {
         </button>
       </div>
       <div className="social flex items-center justify-center gap-5 flex-wrap">
-        {Object.entries(links).map(([name, url]) =>
-          url === 'TODO' ? (
-            <span key={name}>{name}</span>
-          ) : (
-            <a href={url} key={name}>
-              {name} ↗
-            </a>
-          ),
-        )}
+        {Object.entries(links).map(([name, url]) => (
+          <a href={url} key={name}>
+            {name} ↗
+          </a>
+        ))}
         <Resume />
       </div>
     </>

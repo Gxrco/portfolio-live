@@ -1,8 +1,12 @@
+import { en } from '../src/content/en.ts'
+import { es } from '../src/content/es.ts'
+import { projectInfo, publicCode, work } from '../src/content/projects.ts'
 import assert from 'node:assert/strict'
 import { layout } from '../src/hero/layout.ts'
 import { getScenePose } from '../src/hero/timeline.ts'
 import { legendFor } from '../src/hero/legends.ts'
-import { Mesh, Group, PerspectiveCamera, Vector3 } from 'three'
+import { createStationery } from '../src/hero/stationery.ts'
+import { Box3, Mesh, Group, PerspectiveCamera, Vector3 } from 'three'
 import { createLogoFlight } from '../src/hero/logoFlight.ts'
 import { createKeycapGeometry, heights, tile, faceBoundary } from '../src/hero/keycapGeometry.ts'
 assert.equal(layout.length, 61)
@@ -137,4 +141,38 @@ for (const [width, height] of [
     })
   }
 }
-console.log('ANSI layout, legends, geometry, UVs, sweep, reverse scroll, GERCO and logo flight passed.')
+// The desk props must leave the entire chassis clear, even at the widest crop.
+const stationery = createStationery()
+assert.equal(stationery.group.children.length, 4)
+stationery.group.updateMatrixWorld(true)
+const chassis = new Box3(new Vector3(-7.75, -1.02, -2.75), new Vector3(7.75, 0, 2.75))
+stationery.group.traverse((object) => {
+  if (!(object instanceof Mesh)) return
+  const { position } = object.geometry.attributes
+  assert(position.count > 0 && position.array.every(Number.isFinite))
+  // The shadow planes include a transparent margin.
+  if (!object.material.uniforms?.halfSize)
+    assert(!new Box3().setFromObject(object, true).intersectsBox(chassis))
+})
+stationery.fade(0)
+assert.equal(stationery.group.visible, false)
+stationery.fade(1)
+assert.equal(stationery.group.visible, true)
+stationery.dispose()
+console.log(
+  'Desk, ANSI layout, legends, geometry, UVs, sweep, reverse scroll, GERCO and logo flight passed.',
+)
+
+for (const copy of [en, es]) {
+  assert.equal(copy.career.length, 3)
+  assert.deepEqual(Object.keys(copy.projects).sort(), [...work, ...publicCode].sort())
+  for (const id of [...work, ...publicCode]) {
+    const { title, tag, intro, sections } = copy.projects[id]
+    assert(title && tag && intro && sections.length)
+    assert(sections.every(([heading, body]) => heading && body))
+    assert(projectInfo[id].stack.length)
+  }
+}
+for (const id of work) assert.equal(projectInfo[id].repo, undefined)
+for (const id of publicCode) assert.equal(new URL(projectInfo[id].repo!).origin, 'https://github.com')
+console.log('Bilingual project details, career and repository links passed.')

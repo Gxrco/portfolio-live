@@ -94,6 +94,27 @@ try {
           await page.waitForTimeout(1100)
           await snap(id)
         }
+        // Resume the inline renderer after its clock has reset. A mounted View alone
+        // cannot prove that the letter is lit and inside the camera's field of view.
+        await page.evaluate(() => window.scrollTo(0, 0))
+        await page.waitForTimeout(350)
+        await page.evaluate(() => document.getElementById('skills')!.scrollIntoView())
+        const key = page.locator('#skills .model.title')
+        await key.locator('.keyScene[data-drawn]').waitFor({ timeout: 1500 })
+        const image = await key.screenshot()
+        const lit = await page.evaluate(async (encoded) => {
+          const img = new Image()
+          img.src = 'data:image/png;base64,' + encoded
+          await img.decode()
+          const ctx = document.createElement('canvas').getContext('2d')!
+          ctx.drawImage(img, 0, 0, 64, 64)
+          const pixels = ctx.getImageData(16, 12, 32, 34).data
+          for (let i = 0; i < pixels.length; i += 4) {
+            if (pixels[i] > 145 && pixels[i] > 1.4 * pixels[i + 2]) return true
+          }
+          return false
+        }, image.toString('base64'))
+        assert(lit, 'Missing 3D initial after returning from the hero')
         await page.goto(base + '#skills')
         await page.locator('.toggle button').last().click()
         await page.waitForSelector('.aws')

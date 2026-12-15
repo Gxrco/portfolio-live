@@ -6,20 +6,13 @@ function Clear() {
   return null
 }
 export default function InlineCanvas() {
-  const [visible, show] = useState(false),
-    [ready, mount] = useState(false)
+  const [visible, show] = useState(false)
   useEffect(() => {
-    const io = new IntersectionObserver(
-      ([e]) => {
-        show(e.isIntersecting)
-        if (e.isIntersecting) mount(true)
-      },
-      { rootMargin: '280px' },
-    )
+    // App already defers mounting until the portfolio is near. Only pause drawing here.
+    const io = new IntersectionObserver(([e]) => show(e.isIntersecting), { rootMargin: '280px' })
     io.observe(document.querySelector('#portfolio')!)
     return () => io.disconnect()
   }, [])
-  if (!ready) return null
   return (
     <div className="views" aria-hidden="true">
       <Canvas

@@ -16,6 +16,7 @@ const input: FrameInput = {
   keys: new Set(),
   live: true,
   reduced: false,
+  furnished: true,
   pointer: null,
   present(opacity, p) {
     const id = p.toFixed(3),
@@ -55,6 +56,7 @@ self.onmessage = async ({ data: m }: MessageEvent<Message>) => {
       case 'init':
         input.live = m.live
         input.reduced = m.reduced
+        input.furnished = m.furnished
         input.p = m.p
         input.slots = m.slots
         size = m

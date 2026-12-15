@@ -5,7 +5,10 @@ export const languages = { en, es }
 export type Language = keyof typeof languages
 export const ids = ['about', 'experience', 'projects', 'skills', 'contact']
 export const email = 'gersonrc111@icloud.com'
-export const links = { LinkedIn: 'TODO', GitHub: 'TODO' }
+export const links = {
+  LinkedIn: 'https://www.linkedin.com/in/gxrco/',
+  GitHub: 'https://github.com/Gxrco',
+}
 export function initialLanguage(): Language {
   try {
     const l = localStorage.getItem('gerco.lang')

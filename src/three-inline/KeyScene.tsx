@@ -6,14 +6,14 @@ import * as T from 'three'
 import { cap, halo, pbt } from '../hero/legendAtlas'
 import { palette } from '../lib/palette'
 import { reduced } from '../lib/capabilities'
-import { back, phase } from '../lib/easing'
+import { back } from '../lib/easing'
 import type { Props } from './KeycapView'
 function Model({ label, kind, host }: { host: RefObject<HTMLSpanElement | null> } & Props) {
   const warm = kind === 'title',
     cluster = kind === 'cluster',
     wide = kind === 'enter'
   const ref = useRef<T.Group>(null!),
-    start = useRef(-1)
+    entrance = useRef(0)
   const flash = useRef(0)
   useEffect(() => {
     const link = host.current?.closest('a')
@@ -30,15 +30,20 @@ function Model({ label, kind, host }: { host: RefObject<HTMLSpanElement | null> 
     const el = host.current
     if (!el) return
     const rect = el.getBoundingClientRect()
-    if (rect.top > innerHeight || rect.bottom < 0) return
+    if (rect.top > innerHeight || rect.bottom < 0) {
+      el.toggleAttribute('data-drawn', false)
+      return
+    }
+    // R3F resets elapsedTime whenever the inline canvas resumes after the hero.
+    // Accumulate visible time instead so a landed key always stays in place.
+    entrance.current = reduced ? 1 : Math.min(1, entrance.current + dt / 0.48)
+    const a = entrance.current
     const t = reduced ? 0 : clock.elapsedTime
-    if (start.current < 0) start.current = t
-    const a = reduced ? 1 : phase((t - start.current) / 0.67)
     const pressed = wide && (performance.now() < flash.current || el.closest('a')?.matches(':active')),
       hover = wide && el.closest('a')?.matches(':hover')
     const g = ref.current
     g.position.y =
-      (1 - back(a)) * 1.3 -
+      (1 - back(a)) * 0.16 -
       0.065 +
       0.02 * Math.sin(t * 1.8) -
       (reduced ? 0 : pressed ? 0.12 : hover ? 0.045 : 0)
@@ -52,7 +57,7 @@ function Model({ label, kind, host }: { host: RefObject<HTMLSpanElement | null> 
     const strength = pressed ? 6 : hover ? 3 : 1
     light.uniforms.tint.value.set(color).multiplyScalar(strength * a * 0.95)
     g.children.forEach((obj) => {
-      if (obj instanceof T.Mesh) obj.material.emissiveIntensity = 2.1 * a * strength
+      if (obj instanceof T.Mesh) obj.material.emissiveIntensity = (1.5 + 0.6 * a) * strength
     })
   })
   return (
@@ -75,6 +80,7 @@ function Model({ label, kind, host }: { host: RefObject<HTMLSpanElement | null> 
             <mesh
               key={s}
               geometry={cap(s, w)}
+              onAfterRender={() => host.current?.toggleAttribute('data-drawn', true)}
               position={
                 cluster
                   ? [((i % 3) - (i < 3 ? 1 : 0.5)) * 1.05, i === 1 ? 0.17 : 0, i < 3 ? -0.5 : 0.55]
@@ -107,7 +113,7 @@ export default function KeyScene(props: Props) {
     return () => removeEventListener('scroll', move)
   }, [props.kind])
   return (
-    <span ref={host} className="block size-full">
+    <span ref={host} className="keyScene absolute inset-0">
       <View as="span" className="block size-full">
         <Model {...props} host={host} />
       </View>

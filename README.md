@@ -16,7 +16,9 @@ Abre la dirección que muestre Vite. La rueda, el trackpad y el desplazamiento t
 | Ruta | Vista |
 | --- | --- |
 | `/` | Secuencia completa |
-| `/?p=0` | Teclado RGB sin la espera del arranque |
+| `/?p=0` | Teclado RGB con notas y bolígrafo, sin la espera del arranque |
+| `/?p=0&desk=clean` | Mismo encuadre con la mesa despejada |
+| `/?desk=clean` | Recorrido completo con la mesa despejada |
 | `/?p=0.6` | Toma macro GERCO |
 | `/?p=0.8` | Vuelo de las cinco teclas al logo |
 | `/?p=0.92` | Llegada de las teclas al destino |
@@ -31,9 +33,12 @@ El parámetro `p` acepta valores de 0 a 1. Para ajustar el ancho máximo del tec
 
 - Añade una foto cuadrada en `public/me.jpg`. Mientras falte se muestra una composición con cinco teclas.
 - Añade el CV en `public/Gerson_Ramirez_CV.pdf`. Usa una versión pública sin teléfono ni dirección. Los botones de descarga se habilitan cuando existe el archivo.
-- Sustituye los dos valores `TODO` de `links` en `src/content/index.ts` por las URL completas de LinkedIn y GitHub. Hasta entonces aparecen como texto.
 
-Reinicia Vite al añadir la foto o el PDF. Los textos viven en `src/content/en.ts` y `src/content/es.ts`.
+Reinicia Vite al añadir la foto o el PDF.
+
+## Edición del perfil
+
+Las URL de LinkedIn y GitHub y el correo están en `src/content/index.ts`. En `src/content/projects.ts` se definen el orden de los proyectos profesionales y públicos, las tecnologías y los enlaces a los repositorios. Cada identificador debe tener una ficha con título, etiqueta, resumen y secciones de detalle en `src/content/en.ts` y `src/content/es.ts`. Las fichas se abren desde `/#projects` y se cierran con Escape, el botón de cierre o un clic fuera de la ficha.
 
 ## Pruebas y publicación
 

@@ -53,6 +53,12 @@ export function initScroll() {
   }
   addEventListener('scroll', move, { passive: true })
   move()
-  if (document.getElementById(location.hash.slice(1)))
-    requestAnimationFrame(() => go(location.hash.slice(1), true))
+  const anchor = location.hash.slice(1)
+  if (document.getElementById(anchor)) {
+    requestAnimationFrame(() => {
+      // Safari may have already jumped to the fragment before Lenis gets a scroll event.
+      lenis?.resize()
+      go(anchor, true)
+    })
+  }
 }

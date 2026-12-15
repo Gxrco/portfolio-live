@@ -16,6 +16,7 @@ export function Stage() {
     slots: [],
     pointer: null,
     reduced,
+    furnished: !reduced && new URLSearchParams(location.search).get('desk') !== 'clean',
     live: !reduced && frozen === null,
     present: () => {},
   }))
@@ -73,6 +74,7 @@ export function Stage() {
           canvas: surface,
           ...size(),
           live: input.live,
+          furnished: input.furnished,
           reduced,
           p: progressRef.current,
         }
